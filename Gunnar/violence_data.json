@@ -1,0 +1,682 @@
+{
+  "items": [
+    {
+      "name": "Sunfire Dawnflare Great sword",
+      "materials": [
+        {
+          "name": "Dried Ashe board",
+          "quantity": 25
+        },
+        {
+          "name": "Copper ingot",
+          "quantity": 74
+        },
+        {
+          "name": "Sword's Final touches",
+          "quantity": 60
+        }
+      ],
+      "id": 1000
+    },
+    {
+      "name": "Sunfire Stonebind long bow",
+      "materials": [
+        {
+          "name": "Dried Ashe board",
+          "quantity": 40
+        },
+        {
+          "name": "Daffodil Prepared Yardage",
+          "quantity": 22
+        },
+        {
+          "name": "longbows Final Touches",
+          "quantity": 60
+        }
+      ],
+      "id": 1001
+    },
+    {
+      "name": "Ars Incantaris (art of spell craft)",
+      "materials": [
+        {
+          "name": "Dried Weeping Willow Board",
+          "quantity": 4
+        },
+        {
+          "name": "Dried Oak Board",
+          "quantity": 100
+        },
+        {
+          "name": "Carphin Embelem",
+          "quantity": 15
+        },
+        {
+          "name": "Book's Final touches",
+          "quantity": 50
+        },
+        {
+          "name": "Lumadon Powder",
+          "quantity": 1
+        }
+      ],
+      "id": 1002
+    },
+    {
+      "name": "Mirageborn Sandwrought Great Mace",
+      "materials": [
+        {
+          "name": "Mace's Final Touches",
+          "quantity": 35
+        },
+        {
+          "name": "Sandsquall Essense",
+          "quantity": 45
+        },
+        {
+          "name": "Copper ingot",
+          "quantity": 200
+        },
+        {
+          "name": "Lithium fragments",
+          "quantity": 2
+        },
+        {
+          "name": "Joshua Tree Timber",
+          "quantity": 7
+        }
+      ],
+      "id": 1003
+    },
+    {
+      "name": "Sandbastion Cuirass",
+      "materials": [
+        {
+          "name": "Sandsquall essence",
+          "quantity": 31
+        },
+        {
+          "name": "Sandbastion Emblem",
+          "quantity": 25
+        },
+        {
+          "name": "copper plating",
+          "quantity": 93
+        },
+        {
+          "name": "lithium ingot(epic)",
+          "quantity": 2
+        },
+        {
+          "name": "daystrider leather",
+          "quantity": 8
+        },
+        {
+          "name": "Slate Armor mold(epic)",
+          "quantity": 3
+        }
+      ],
+      "id": 1004
+    },
+    {
+      "name": "Sandbastion Leggings",
+      "materials": [
+        {
+          "name": "Sandsquall essence",
+          "quantity": 31
+        },
+        {
+          "name": "Sandbastion Emblem",
+          "quantity": 25
+        },
+        {
+          "name": "copper plating",
+          "quantity": 93
+        },
+        {
+          "name": "lithium ingot(epic)",
+          "quantity": 2
+        },
+        {
+          "name": "daystrider leather",
+          "quantity": 8
+        },
+        {
+          "name": "Slate Armor mold(epic)",
+          "quantity": 3
+        }
+      ],
+      "id": 1005
+    },
+    {
+      "name": "Sandbastion Gauntlets",
+      "materials": [
+        {
+          "name": "Sandsquall essence",
+          "quantity": 25
+        },
+        {
+          "name": "Sandbastion Emblem",
+          "quantity": 22
+        },
+        {
+          "name": "copper plating",
+          "quantity": 70
+        },
+        {
+          "name": "lithium ingot(epic)",
+          "quantity": 1
+        },
+        {
+          "name": "daystrider leather",
+          "quantity": 7
+        },
+        {
+          "name": "Slate Armor mold(epic)",
+          "quantity": 2
+        }
+      ],
+      "id": 1006
+    },
+    {
+      "name": "Sandbastion Bracers",
+      "materials": [
+        {
+          "name": "Sandsquall essence",
+          "quantity": 22
+        },
+        {
+          "name": "Sandbastion Emblem",
+          "quantity": 17
+        },
+        {
+          "name": "copper plating",
+          "quantity": 70
+        },
+        {
+          "name": "lithium ingot(epic)",
+          "quantity": 1
+        },
+        {
+          "name": "daystrider leather",
+          "quantity": 5
+        },
+        {
+          "name": "Slate Armor mold(epic)",
+          "quantity": 2
+        }
+      ],
+      "id": 1007
+    },
+    {
+      "name": "Sandbastion Tassets",
+      "materials": [
+        {
+          "name": "Sandsquall essence",
+          "quantity": 11
+        },
+        {
+          "name": "Sandbastion Emblem",
+          "quantity": 7
+        },
+        {
+          "name": "copper plating",
+          "quantity": 35
+        },
+        {
+          "name": "lithium ingot(epic)",
+          "quantity": 1
+        },
+        {
+          "name": "daystrider leather",
+          "quantity": 3
+        },
+        {
+          "name": "Slate Armor mold(epic)",
+          "quantity": 1
+        }
+      ],
+      "id": 1008
+    },
+    {
+      "name": "Sandbastion Helm",
+      "materials": [
+        {
+          "name": "Sandsquall essence",
+          "quantity": 40
+        },
+        {
+          "name": "Sandbastion Emblem",
+          "quantity": 25
+        },
+        {
+          "name": "copper plating",
+          "quantity": 80
+        },
+        {
+          "name": "lithium ingot(epic)",
+          "quantity": 1
+        },
+        {
+          "name": "daystrider leather",
+          "quantity": 7
+        },
+        {
+          "name": "Slate Armor mold(epic)",
+          "quantity": 3
+        }
+      ],
+      "id": 1009
+    },
+    {
+      "name": "Sandbastion Boots",
+      "materials": [
+        {
+          "name": "Sandsquall essence",
+          "quantity": 25
+        },
+        {
+          "name": "Sandbastion Emblem",
+          "quantity": 22
+        },
+        {
+          "name": "copper plating",
+          "quantity": 70
+        },
+        {
+          "name": "lithium ingot(epic)",
+          "quantity": 1
+        },
+        {
+          "name": "daystrider leather",
+          "quantity": 7
+        },
+        {
+          "name": "Slate Armor mold(epic)",
+          "quantity": 2
+        }
+      ],
+      "id": 1010
+    },
+    {
+      "name": "Sandbastion Shoulders",
+      "materials": [
+        {
+          "name": "Sandsquall essence",
+          "quantity": 40
+        },
+        {
+          "name": "Sandbastion Emblem",
+          "quantity": 25
+        },
+        {
+          "name": "copper plating",
+          "quantity": 80
+        },
+        {
+          "name": "lithium ingot(epic)",
+          "quantity": 1
+        },
+        {
+          "name": "daystrider leather",
+          "quantity": 7
+        },
+        {
+          "name": "Slate Armor mold(epic)",
+          "quantity": 3
+        }
+      ],
+      "id": 1011
+    },
+    {
+      "name": "Cognoscente Chest",
+      "materials": [
+        {
+          "name": "Riverland Ess",
+          "quantity": 36
+        },
+        {
+          "name": "Carphin emblems",
+          "quantity": 29
+        },
+        {
+          "name": "Daff. Yardages",
+          "quantity": 75
+        },
+        {
+          "name": "Spindlehemp",
+          "quantity": 5
+        },
+        {
+          "name": "Skinwalker leather",
+          "quantity": 13
+        },
+        {
+          "name": "Raven Tanned Hide",
+          "quantity": 27
+        }
+      ],
+      "id": 1012
+    },
+    {
+      "name": "Cognoscente Hood",
+      "materials": [
+        {
+          "name": "Riverland Ess",
+          "quantity": 31
+        },
+        {
+          "name": "Carphin emblems",
+          "quantity": 21
+        },
+        {
+          "name": "Daff. Yardages",
+          "quantity": 53
+        },
+        {
+          "name": "Spindlehemp(legendary)",
+          "quantity": 4
+        },
+        {
+          "name": "Skinwalker leather",
+          "quantity": 10
+        },
+        {
+          "name": "Raven Tanned Hide",
+          "quantity": 23
+        }
+      ],
+      "id": 1013
+    },
+    {
+      "name": "Cognoscente Shoulders",
+      "materials": [
+        {
+          "name": "Riverland Ess",
+          "quantity": 21
+        },
+        {
+          "name": "Carphin emblems",
+          "quantity": 18
+        },
+        {
+          "name": "Daff. Yardages",
+          "quantity": 64
+        },
+        {
+          "name": "Spindlehemp(legendary)",
+          "quantity": 4
+        },
+        {
+          "name": "Skinwalker leather",
+          "quantity": 12
+        },
+        {
+          "name": "Raven Tanned Hide",
+          "quantity": 27
+        }
+      ],
+      "id": 1014
+    },
+    {
+      "name": "GravePlate Gauntlets",
+      "materials": [
+        {
+          "name": "Zinc armor plating",
+          "quantity": 23
+        },
+        {
+          "name": "Volcanic Armor mold",
+          "quantity": 6
+        }
+      ],
+      "id": 1015
+    },
+    {
+      "name": "Graveplate Faulds",
+      "materials": [
+        {
+          "name": "Zinc armor plating",
+          "quantity": 11
+        },
+        {
+          "name": "Volcanic Armor mold",
+          "quantity": 4
+        }
+      ],
+      "id": 1016
+    },
+    {
+      "name": "Graveplate Bracers",
+      "materials": [
+        {
+          "name": "Zinc armor plating",
+          "quantity": 19
+        },
+        {
+          "name": "Volcanic Armor mold",
+          "quantity": 5
+        }
+      ],
+      "id": 1017
+    },
+    {
+      "name": "Graveplate Boots",
+      "materials": [
+        {
+          "name": "Zinc armor plating",
+          "quantity": 23
+        },
+        {
+          "name": "Volcanic Armor mold",
+          "quantity": 6
+        }
+      ],
+      "id": 1018
+    },
+    {
+      "name": "Graveplate Shoulders",
+      "materials": [
+        {
+          "name": "Zinc armor plating",
+          "quantity": 23
+        },
+        {
+          "name": "Volcanic Armor mold",
+          "quantity": 5
+        }
+      ],
+      "id": 1019
+    },
+    {
+      "name": "GravePlate Chest",
+      "materials": [
+        {
+          "name": "Zinc armor plating",
+          "quantity": 30
+        },
+        {
+          "name": "Volcanic Armor mold",
+          "quantity": 9
+        }
+      ],
+      "id": 1020
+    },
+    {
+      "name": "GravePlate Pants",
+      "materials": [
+        {
+          "name": "Zinc armor plating",
+          "quantity": 30
+        },
+        {
+          "name": "Volcanic Armor mold",
+          "quantity": 9
+        }
+      ],
+      "id": 1021
+    },
+    {
+      "name": "GravePlate Helm",
+      "materials": [
+        {
+          "name": "Zinc armor plating",
+          "quantity": 27
+        },
+        {
+          "name": "Volcanic Armor mold",
+          "quantity": 5
+        }
+      ],
+      "id": 1022
+    },
+    {
+      "name": "Bloomwarden Chest",
+      "materials": [
+        {
+          "name": "Snowdrop bolt",
+          "quantity": 61
+        },
+        {
+          "name": "spindlehemp",
+          "quantity": 1
+        },
+        {
+          "name": "otter leather",
+          "quantity": 4
+        },
+        {
+          "name": "steel bloom emblems",
+          "quantity": 10
+        }
+      ],
+      "id": 1023
+    },
+    {
+      "name": "Bloomwarden Pants",
+      "materials": [
+        {
+          "name": "Snowdrop bolt",
+          "quantity": 61
+        },
+        {
+          "name": "spindlehemp",
+          "quantity": 1
+        },
+        {
+          "name": "otter leather",
+          "quantity": 4
+        },
+        {
+          "name": "steelbloom emblems",
+          "quantity": 10
+        }
+      ],
+      "id": 1024
+    },
+    {
+      "name": "Bloomwarden Hood",
+      "materials": [
+        {
+          "name": "Snowdrop bolt",
+          "quantity": 57
+        },
+        {
+          "name": "spindlehemp",
+          "quantity": 1
+        },
+        {
+          "name": "otter leather",
+          "quantity": 3
+        },
+        {
+          "name": "steelbloom emblems",
+          "quantity": 8
+        }
+      ],
+      "id": 1025
+    },
+    {
+      "name": "Petalshard Neckless",
+      "materials": [
+        {
+          "name": "Epic Ruby",
+          "quantity": 9
+        },
+        {
+          "name": "Epic Zinc",
+          "quantity": 30
+        },
+        {
+          "name": "Heroic Zinc",
+          "quantity": 60
+        },
+        {
+          "name": "Steelbloom emblem",
+          "quantity": 1
+        },
+        {
+          "name": "Button push",
+          "quantity": 1
+        }
+      ],
+      "id": 1026
+    },
+    {
+      "name": "Petalshard Rings",
+      "materials": [
+        {
+          "name": "Epic Ruby",
+          "quantity": 9
+        },
+        {
+          "name": "Epic Zinc",
+          "quantity": 18
+        },
+        {
+          "name": "Heroic Zinc",
+          "quantity": 48
+        },
+        {
+          "name": "Steelbloom emblem",
+          "quantity": 1
+        },
+        {
+          "name": "Button push",
+          "quantity": 1
+        }
+      ],
+      "id": 1027
+    },
+    {
+      "name": "Petalshard Earrings",
+      "materials": [
+        {
+          "name": "Epic Ruby",
+          "quantity": 9
+        },
+        {
+          "name": "Epic copper",
+          "quantity": 18
+        },
+        {
+          "name": "Heroic copper",
+          "quantity": 48
+        },
+        {
+          "name": "Steelbloom emblem",
+          "quantity": 1
+        },
+        {
+          "name": "Button push",
+          "quantity": 1
+        }
+      ],
+      "id": 1028
+    }
+  ],
+  "inventory": {},
+  "roadmap": [
+    1000
+  ]
+}

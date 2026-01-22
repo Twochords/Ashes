@@ -1,0 +1,604 @@
+// Store items and inventory
+let items = [];
+let inventory = {};
+let selectedItems = {};
+
+// Tab functionality
+document.querySelectorAll('.tab-button').forEach(button => {
+    button.addEventListener('click', () => {
+        const tabName = button.dataset.tab;
+        
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-pane').forEach(pane => pane.classList.remove('active'));
+        
+        button.classList.add('active');
+        document.getElementById(`${tabName}-tab`).classList.add('active');
+        
+        if (tabName === 'calculator') {
+            renderCalculator();
+        }
+    });
+});
+
+// Add material row
+document.getElementById('add-material-btn').addEventListener('click', () => {
+    const materialsList = document.getElementById('materials-list');
+    const newMaterial = document.createElement('div');
+    newMaterial.className = 'material-input';
+    newMaterial.innerHTML = `
+        <input type="text" class="material-name" placeholder="Material name">
+        <input type="number" class="material-qty" min="1" value="1" placeholder="Qty">
+        <button class="btn-remove" onclick="removeMaterial(this)">×</button>
+    `;
+    materialsList.appendChild(newMaterial);
+});
+
+window.removeMaterial = function(button) {
+    const materialsList = document.getElementById('materials-list');
+    if (materialsList.children.length > 1) {
+        button.parentElement.remove();
+    }
+};
+
+// Add item functionality
+document.getElementById('add-item-btn').addEventListener('click', () => {
+    const itemName = document.getElementById('item-name').value.trim();
+    
+    if (!itemName) {
+        alert('Please enter an item name');
+        return;
+    }
+    
+    const materialInputs = document.querySelectorAll('.material-input');
+    const materials = [];
+    
+    materialInputs.forEach(input => {
+        const name = input.querySelector('.material-name').value.trim();
+        const qty = parseInt(input.querySelector('.material-qty').value) || 1;
+        
+        if (name) {
+            materials.push({ name, quantity: qty });
+        }
+    });
+    
+    if (materials.length === 0) {
+        alert('Please add at least one material');
+        return;
+    }
+    
+    const item = {
+        id: Date.now(),
+        name: itemName,
+        materials: materials
+    };
+    
+    items.push(item);
+    renderItems();
+    clearForm();
+    saveItems();
+});
+
+function clearForm() {
+    document.getElementById('item-name').value = '';
+    const materialsList = document.getElementById('materials-list');
+    materialsList.innerHTML = `
+        <div class="material-input">
+            <input type="text" class="material-name" placeholder="Material name">
+            <input type="number" class="material-qty" min="1" value="1" placeholder="Qty">
+            <button class="btn-remove" onclick="removeMaterial(this)">×</button>
+        </div>
+    `;
+}
+
+function renderItems() {
+    const container = document.getElementById('items-container');
+    
+    if (items.length === 0) {
+        container.innerHTML = '<p class="empty-message">No recipes added yet</p>';
+        return;
+    }
+    
+    container.innerHTML = items.map(item => `
+        <div class="item-card">
+            <div class="item-header">
+                <span class="item-name">${item.name}</span>
+                <button class="delete-btn" onclick="deleteItem(${item.id})">Delete</button>
+            </div>
+            <div class="item-materials">
+                ${item.materials.map(mat => `
+                    <div class="material-row">
+                        <span class="material-name-display">${mat.name}</span>
+                        <span class="material-qty-display">${mat.quantity}</span>
+                    </div>
+                `).join('')}
+            </div>
+        </div>
+    `).join('');
+}
+
+window.deleteItem = function(id) {
+    items = items.filter(item => item.id !== id);
+    renderItems();
+    saveItems();
+};
+
+// Calculator functionality
+function renderCalculator() {
+    const container = document.getElementById('craft-items-list');
+    
+    if (items.length === 0) {
+        container.innerHTML = '<p class="empty-message">Add recipes in the Item Planner tab first</p>';
+        return;
+    }
+    
+    container.innerHTML = items.map(item => `
+        <div class="craft-item-card">
+            <label>
+                <input type="checkbox" class="craft-checkbox" data-id="${item.id}" onchange="updateCalculator()">
+                ${item.name}
+                <input type="number" class="craft-quantity" data-id="${item.id}" min="1" value="${selectedItems[item.id] || 1}" onchange="updateCalculator()">
+            </label>
+        </div>
+    `).join('');
+}
+
+window.updateCalculator = function() {
+    const checkboxes = document.querySelectorAll('.craft-checkbox');
+    const quantities = document.querySelectorAll('.craft-quantity');
+    
+    selectedItems = {};
+    checkboxes.forEach((cb, idx) => {
+        if (cb.checked) {
+            const id = parseInt(cb.dataset.id);
+            const qty = parseInt(quantities[idx].value) || 1;
+            selectedItems[id] = qty;
+        }
+    });
+    
+    calculateMaterials();
+};
+
+function calculateMaterials() {
+    const materialsNeeded = {};
+    
+    Object.keys(selectedItems).forEach(id => {
+        const item = items.find(i => i.id === parseInt(id));
+        const quantity = selectedItems[id];
+        
+        item.materials.forEach(mat => {
+            if (!materialsNeeded[mat.name]) {
+                materialsNeeded[mat.name] = 0;
+            }
+            materialsNeeded[mat.name] += mat.quantity * quantity;
+        });
+    });
+    
+    displayMaterialsNeeded(materialsNeeded);
+    displayInventoryInputs(materialsNeeded);
+}
+
+function displayMaterialsNeeded(materialsNeeded) {
+    const container = document.getElementById('materials-needed');
+    
+    if (Object.keys(materialsNeeded).length === 0) {
+        container.innerHTML = '<p class="empty-message">Select items above to see material requirements</p>';
+        return;
+    }
+    
+    container.innerHTML = Object.entries(materialsNeeded).map(([name, qty]) => `
+        <div class="material-row">
+            <span class="material-name-display">${name}</span>
+            <span class="material-qty-display">${qty}</span>
+        </div>
+    `).join('');
+}
+
+function displayInventoryInputs(materialsNeeded) {
+    const container = document.getElementById('inventory-inputs');
+    
+    if (Object.keys(materialsNeeded).length === 0) {
+        container.innerHTML = '';
+        return;
+    }
+    
+    container.innerHTML = Object.keys(materialsNeeded).map(name => `
+        <div class="inventory-input">
+            <label class="inventory-label">${name}:</label>
+            <input type="number" class="material-qty" min="0" value="${inventory[name] || 0}" 
+                   data-material="${name}" onchange="updateInventory(this)">
+        </div>
+    `).join('');
+    
+    calculateRemaining(materialsNeeded);
+}
+
+window.updateInventory = function(input) {
+    const material = input.dataset.material;
+    const amount = parseInt(input.value) || 0;
+    inventory[material] = amount;
+    saveInventory();
+    
+    const materialsNeeded = {};
+    Object.keys(selectedItems).forEach(id => {
+        const item = items.find(i => i.id === parseInt(id));
+        const quantity = selectedItems[id];
+        item.materials.forEach(mat => {
+            if (!materialsNeeded[mat.name]) materialsNeeded[mat.name] = 0;
+            materialsNeeded[mat.name] += mat.quantity * quantity;
+        });
+    });
+    
+    calculateRemaining(materialsNeeded);
+};
+
+function calculateRemaining(materialsNeeded) {
+    const container = document.getElementById('remaining-materials');
+    const remaining = {};
+    
+    Object.entries(materialsNeeded).forEach(([name, needed]) => {
+        const have = inventory[name] || 0;
+        const stillNeeded = Math.max(0, needed - have);
+        if (stillNeeded > 0) {
+            remaining[name] = stillNeeded;
+        }
+    });
+    
+    if (Object.keys(remaining).length === 0) {
+        container.innerHTML = '<p class="result-highlight">You have everything you need!</p>';
+        return;
+    }
+    
+    container.innerHTML = Object.entries(remaining).map(([name, qty]) => `
+        <div class="material-row">
+            <span class="material-name-display">${name}</span>
+            <span class="result-highlight">${qty}</span>
+        </div>
+    `).join('');
+}
+
+// Load from localStorage
+window.addEventListener('DOMContentLoaded', () => {
+    const savedItems = localStorage.getItem('aocItems');
+    if (savedItems) {
+        items = JSON.parse(savedItems);
+        renderItems();
+    }
+    
+    const savedInventory = localStorage.getItem('aocInventory');
+    if (savedInventory) {
+        inventory = JSON.parse(savedInventory);
+    }
+});
+
+function saveItems() {
+    localStorage.setItem('aocItems', JSON.stringify(items));
+}
+
+function saveInventory() {
+    localStorage.setItem('aocInventory', JSON.stringify(inventory));
+}
+
+// Import functionality
+document.getElementById('import-btn').addEventListener('click', () => {
+    const importText = document.getElementById('import-text').value;
+    const result = parseAndImportRecipes(importText);
+    displayImportResult(result);
+});
+
+document.getElementById('load-sample-btn').addEventListener('click', () => {
+    const sampleData = `Sandbastion Cuirass
+Sandsquall essence	31
+Sandbastion Emblem	25
+copper plating	93
+lithium ingot epic	2
+daystrider leather	8
+Slate Armor mold(epic)	3
+
+Sandsquall Greatsword
+Sandsquall essence	25
+Sandbastion Emblem	20
+copper plating	75
+lithium ingot epic	2
+daystrider leather	6
+Greatsword Blade mold(epic)	2
+
+Tropical Cuirass
+Tropical essence	31
+Tropical Emblem	25
+copper plating	93
+lithium ingot epic	2
+beach leather	8
+Slate Armor mold(epic)	3
+
+Duskwrought Helm
+Duskwrought essence	20
+Duskwrought Emblem	15
+copper plating	60
+lithium ingot epic	1
+shadow leather	5
+Helm mold(epic)	2
+
+Starlight Staff
+Starlight essence	28
+Starlight Emblem	22
+copper plating	85
+lithium ingot epic	2
+celestial wood	10
+Staff mold(epic)	3`;
+    
+    document.getElementById('import-text').value = sampleData;
+    const result = parseAndImportRecipes(sampleData);
+    displayImportResult(result);
+});
+
+function parseAndImportRecipes(text) {
+    if (!text.trim()) {
+        return { success: false, message: 'Please enter recipe data to import.' };
+    }
+
+    const lines = text.split('\n').map(line => line.trim()).filter(line => line);
+    const newItems = [];
+    let currentItem = null;
+    let imported = 0;
+    let errors = [];
+
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        
+        // Check if this line contains a tab (material with quantity)
+        if (line.includes('\t')) {
+            const parts = line.split('\t');
+            if (parts.length >= 2 && currentItem) {
+                const materialName = parts[0].trim();
+                const quantity = parseInt(parts[1].trim());
+                
+                if (materialName && !isNaN(quantity) && quantity > 0) {
+                    currentItem.materials.push({
+                        name: materialName,
+                        quantity: quantity
+                    });
+                }
+            }
+        } else {
+            // This is an item name - save previous item if exists
+            if (currentItem && currentItem.materials.length > 0) {
+                newItems.push(currentItem);
+                imported++;
+            } else if (currentItem) {
+                errors.push(`Item "${currentItem.name}" has no materials and was skipped.`);
+            }
+            
+            // Start new item
+            currentItem = {
+                id: Date.now() + i,
+                name: line,
+                materials: []
+            };
+        }
+    }
+    
+    // Don't forget the last item
+    if (currentItem && currentItem.materials.length > 0) {
+        newItems.push(currentItem);
+        imported++;
+    } else if (currentItem) {
+        errors.push(`Item "${currentItem.name}" has no materials and was skipped.`);
+    }
+
+    if (newItems.length === 0) {
+        return { success: false, message: 'No valid recipes found. Please check the format.' };
+    }
+
+    // Add to items array
+    items.push(...newItems);
+    renderItems();
+    saveItems();
+
+    let message = `Successfully imported ${imported} recipe${imported !== 1 ? 's' : ''}!`;
+    if (errors.length > 0) {
+        message += `\n\nWarnings:\n${errors.join('\n')}`;
+    }
+
+    return { success: true, message: message, count: imported };
+}
+
+function displayImportResult(result) {
+    const resultDiv = document.getElementById('import-result');
+    resultDiv.className = 'import-result show';
+    
+    if (result.success) {
+        resultDiv.innerHTML = `<p class="import-success">${result.message.replace(/\n/g, '<br>')}</p>`;
+        // Clear the textarea after successful import
+        setTimeout(() => {
+            document.getElementById('import-text').value = '';
+        }, 500);
+    } else {
+        resultDiv.innerHTML = `<p class="import-error">${result.message}</p>`;
+    }
+}
+
+// Import functionality
+document.getElementById('import-btn').addEventListener('click', () => {
+    const importText = document.getElementById('import-text').value;
+    const result = parseAndImportRecipes(importText);
+    displayImportResult(result);
+});
+
+document.getElementById('load-sample-btn').addEventListener('click', () => {
+    const sampleData = `Sandbastion Cuirass
+Sandsquall essence	31
+Sandbastion Emblem	25
+copper plating	93
+lithium ingot epic	2
+daystrider leather	8
+Slate Armor mold(epic)	3
+
+Sandsquall Greatsword
+Sandsquall essence	25
+Sandbastion Emblem	20
+copper plating	75
+lithium ingot epic	2
+daystrider leather	6
+Greatsword Blade mold(epic)	2
+
+Tropical Cuirass
+Tropical essence	31
+Tropical Emblem	25
+copper plating	93
+lithium ingot epic	2
+beach leather	8
+Slate Armor mold(epic)	3
+
+Duskwrought Helm
+Duskwrought essence	20
+Duskwrought Emblem	15
+copper plating	60
+lithium ingot epic	1
+shadow leather	5
+Helm mold(epic)	2
+
+Starlight Staff
+Starlight essence	28
+Starlight Emblem	22
+copper plating	85
+lithium ingot epic	2
+celestial wood	10
+Staff mold(epic)	3`;
+    
+    document.getElementById('import-text').value = sampleData;
+    const result = parseAndImportRecipes(sampleData);
+    displayImportResult(result);
+});
+
+function parseAndImportRecipes(text) {
+    if (!text.trim()) {
+        return { success: false, message: 'Please enter recipe data to import.' };
+    }
+
+    const lines = text.split('\n').map(line => line.trim()).filter(line => line);
+    const newItems = [];
+    let currentItem = null;
+    let imported = 0;
+    let errors = [];
+
+    for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        
+        // Check if this line contains a tab (material with quantity)
+        if (line.includes('\t')) {
+            const parts = line.split('\t');
+            if (parts.length >= 2 && currentItem) {
+                const materialName = parts[0].trim();
+                const quantity = parseInt(parts[1].trim());
+                
+                if (materialName && !isNaN(quantity) && quantity > 0) {
+                    currentItem.materials.push({
+                        name: materialName,
+                        quantity: quantity
+                    });
+                }
+            }
+        } else {
+            // This is an item name - save previous item if exists
+            if (currentItem && currentItem.materials.length > 0) {
+                newItems.push(currentItem);
+                imported++;
+            } else if (currentItem) {
+                errors.push(`Item "${currentItem.name}" has no materials and was skipped.`);
+            }
+            
+            // Start new item
+            currentItem = {
+                id: Date.now() + i,
+                name: line,
+                materials: []
+            };
+        }
+    }
+    
+    // Don't forget the last item
+    if (currentItem && currentItem.materials.length > 0) {
+        newItems.push(currentItem);
+        imported++;
+    } else if (currentItem) {
+        errors.push(`Item "${currentItem.name}" has no materials and was skipped.`);
+    }
+
+    if (newItems.length === 0) {
+        return { success: false, message: 'No valid recipes found. Please check the format.' };
+    }
+
+    // Add to items array
+    items.push(...newItems);
+    renderItems();
+    saveItems();
+
+    let message = `Successfully imported ${imported} recipe${imported !== 1 ? 's' : ''}!`;
+    if (errors.length > 0) {
+        message += `\n\nWarnings:\n${errors.join('\n')}`;
+    }
+
+    return { success: true, message: message, count: imported };
+}
+
+function displayImportResult(result) {
+    const resultDiv = document.getElementById('import-result');
+    resultDiv.className = 'import-result show';
+    
+    if (result.success) {
+        resultDiv.innerHTML = `<p class="import-success">${result.message.replace(/\n/g, '<br>')}</p>`;
+        // Clear the textarea after successful import
+        setTimeout(() => {
+            document.getElementById('import-text').value = '';
+        }, 500);
+    } else {
+        resultDiv.innerHTML = `<p class="import-error">${result.message}</p>`;
+    }
+}
+
+// Auto-import from CSV file
+function autoImportFromCSV() {
+    const recipeData = [
+        { name: 'Sunfire Dawnflare Great sword', materials: [{ name: 'Dried Ashe board', quantity: 25 }, { name: 'Copper ingot', quantity: 74 }, { name: \"Sword's Final touches\", quantity: 60 }]},
+        { name: 'Sunfire Stonebind long bow', materials: [{ name: 'Dried Ashe board', quantity: 40 }, { name: 'Daffodil Prepared Yardage', quantity: 22 }, { name: 'longbows Final Touches', quantity: 60 }]},
+        { name: 'Ars Incantaris (art of spell craft)', materials: [{ name: 'Dried Weeping Willow Board', quantity: 4 }, { name: 'Dried Oak Board', quantity: 100 }, { name: 'Carphin Embelem', quantity: 15 }, { name: \"Book's Final touches\", quantity: 50 }, { name: 'Lumadon Powder', quantity: 1 }]},
+        { name: 'Mirageborn Sandwrought Great Mace', materials: [{ name: \"Mace's Final Touches\", quantity: 35 }, { name: 'Sandsquall Essense', quantity: 45 }, { name: 'Copper ingot', quantity: 200 }, { name: 'Lithium fragments', quantity: 2 }, { name: 'Joshua Tree Timber', quantity: 7 }]},
+        { name: 'Sandbastion Cuirass', materials: [{ name: 'Sandsquall essence', quantity: 31 }, { name: 'Sandbastion Emblem', quantity: 25 }, { name: 'copper plating', quantity: 93 }, { name: 'lithium ingot(epic)', quantity: 2 }, { name: 'daystrider leather', quantity: 8 }, { name: 'Slate Armor mold(epic)', quantity: 3 }]},
+        { name: 'Sandbastion Leggings', materials: [{ name: 'Sandsquall essence', quantity: 31 }, { name: 'Sandbastion Emblem', quantity: 25 }, { name: 'copper plating', quantity: 93 }, { name: 'lithium ingot(epic)', quantity: 2 }, { name: 'daystrider leather', quantity: 8 }, { name: 'Slate Armor mold(epic)', quantity: 3 }]},
+        { name: 'Sandbastion Gauntlets', materials: [{ name: 'Sandsquall essence', quantity: 25 }, { name: 'Sandbastion Emblem', quantity: 22 }, { name: 'copper plating', quantity: 70 }, { name: 'lithium ingot(epic)', quantity: 1 }, { name: 'daystrider leather', quantity: 7 }, { name: 'Slate Armor mold(epic)', quantity: 2 }]},
+        { name: 'Sandbastion Bracers', materials: [{ name: 'Sandsquall essence', quantity: 22 }, { name: 'Sandbastion Emblem', quantity: 17 }, { name: 'copper plating', quantity: 70 }, { name: 'lithium ingot(epic)', quantity: 1 }, { name: 'daystrider leather', quantity: 5 }, { name: 'Slate Armor mold(epic)', quantity: 2 }]},
+        { name: 'Sandbastion Tassets', materials: [{ name: 'Sandsquall essence', quantity: 11 }, { name: 'Sandbastion Emblem', quantity: 7 }, { name: 'copper plating', quantity: 35 }, { name: 'lithium ingot(epic)', quantity: 1 }, { name: 'daystrider leather', quantity: 3 }, { name: 'Slate Armor mold(epic)', quantity: 1 }]},
+        { name: 'Sandbastion Helm', materials: [{ name: 'Sandsquall essence', quantity: 40 }, { name: 'Sandbastion Emblem', quantity: 25 }, { name: 'copper plating', quantity: 80 }, { name: 'lithium ingot(epic)', quantity: 1 }, { name: 'daystrider leather', quantity: 7 }, { name: 'Slate Armor mold(epic)', quantity: 3 }]},
+        { name: 'Sandbastion Boots', materials: [{ name: 'Sandsquall essence', quantity: 25 }, { name: 'Sandbastion Emblem', quantity: 22 }, { name: 'copper plating', quantity: 70 }, { name: 'lithium ingot(epic)', quantity: 1 }, { name: 'daystrider leather', quantity: 7 }, { name: 'Slate Armor mold(epic)', quantity: 2 }]},
+        { name: 'Sandbastion Shoulders', materials: [{ name: 'Sandsquall essence', quantity: 40 }, { name: 'Sandbastion Emblem', quantity: 25 }, { name: 'copper plating', quantity: 80 }, { name: 'lithium ingot(epic)', quantity: 1 }, { name: 'daystrider leather', quantity: 7 }, { name: 'Slate Armor mold(epic)', quantity: 3 }]},
+        { name: 'Cognoscente Chest', materials: [{ name: 'Riverland Ess', quantity: 36 }, { name: 'Carphin emblems', quantity: 29 }, { name: 'Daff. Yardages', quantity: 75 }, { name: 'Spindlehemp', quantity: 5 }, { name: 'Skinwalker leather', quantity: 13 }, { name: 'Raven Tanned Hide', quantity: 27 }]},
+        { name: 'Cognoscente Hood', materials: [{ name: 'Riverland Ess', quantity: 31 }, { name: 'Carphin emblems', quantity: 21 }, { name: 'Daff. Yardages', quantity: 53 }, { name: 'Spindlehemp(legendary)', quantity: 4 }, { name: 'Skinwalker leather', quantity: 10 }, { name: 'Raven Tanned Hide', quantity: 23 }]},
+        { name: 'Cognoscente Shoulders', materials: [{ name: 'Riverland Ess', quantity: 21 }, { name: 'Carphin emblems', quantity: 18 }, { name: 'Daff. Yardages', quantity: 64 }, { name: 'Spindlehemp(legendary)', quantity: 4 }, { name: 'Skinwalker leather', quantity: 12 }, { name: 'Raven Tanned Hide', quantity: 27 }]},
+        { name: 'GravePlate Gauntlets', materials: [{ name: 'Zinc armor plating', quantity: 23 }, { name: 'Volcanic Armor mold', quantity: 6 }]},
+        { name: 'Graveplate Faulds', materials: [{ name: 'Zinc armor plating', quantity: 11 }, { name: 'Volcanic Armor mold', quantity: 4 }]},
+        { name: 'Graveplate Bracers', materials: [{ name: 'Zinc armor plating', quantity: 19 }, { name: 'Volcanic Armor mold', quantity: 5 }]},
+        { name: 'Graveplate Boots', materials: [{ name: 'Zinc armor plating', quantity: 23 }, { name: 'Volcanic Armor mold', quantity: 6 }]},
+        { name: 'Graveplate Shoulders', materials: [{ name: 'Zinc armor plating', quantity: 23 }, { name: 'Volcanic Armor mold', quantity: 5 }]},
+        { name: 'GravePlate Chest', materials: [{ name: 'Zinc armor plating', quantity: 30 }, { name: 'Volcanic Armor mold', quantity: 9 }]},
+        { name: 'GravePlate Pants', materials: [{ name: 'Zinc armor plating', quantity: 30 }, { name: 'Volcanic Armor mold', quantity: 9 }]},
+        { name: 'GravePlate Helm', materials: [{ name: 'Zinc armor plating', quantity: 27 }, { name: 'Volcanic Armor mold', quantity: 5 }]},
+        { name: 'Bloomwarden Chest', materials: [{ name: 'Snowdrop bolt', quantity: 61 }, { name: 'spindlehemp', quantity: 1 }, { name: 'otter leather', quantity: 4 }, { name: 'steel bloom emblems', quantity: 10 }]},
+        { name: 'Bloomwarden Pants', materials: [{ name: 'Snowdrop bolt', quantity: 61 }, { name: 'spindlehemp', quantity: 1 }, { name: 'otter leather', quantity: 4 }, { name: 'steelbloom emblems', quantity: 10 }]},
+        { name: 'Bloomwarden Hood', materials: [{ name: 'Snowdrop bolt', quantity: 57 }, { name: 'spindlehemp', quantity: 1 }, { name: 'otter leather', quantity: 3 }, { name: 'steelbloom emblems', quantity: 8 }]},
+        { name: 'Petalshard Neckless', materials: [{ name: 'Epic Ruby', quantity: 9 }, { name: 'Epic Zinc', quantity: 30 }, { name: 'Heroic Zinc', quantity: 60 }, { name: 'Steelbloom emblem', quantity: 1 }, { name: 'Button push', quantity: 1 }]},
+        { name: 'Petalshard Rings', materials: [{ name: 'Epic Ruby', quantity: 9 }, { name: 'Epic Zinc', quantity: 18 }, { name: 'Heroic Zinc', quantity: 48 }, { name: 'Steelbloom emblem', quantity: 1 }, { name: 'Button push', quantity: 1 }]},
+        { name: 'Petalshard Earrings', materials: [{ name: 'Epic Ruby', quantity: 9 }, { name: 'Epic copper', quantity: 18 }, { name: 'Heroic copper', quantity: 48 }, { name: 'Steelbloom emblem', quantity: 1 }, { name: 'Button push', quantity: 1 }]}
+    ];
+    
+    recipeData.forEach((recipe, index) => {
+        items.push({ id: Date.now() + index, name: recipe.name, materials: recipe.materials });
+    });
+    renderItems();
+    saveItems();
+    return { success: true, message: `Successfully imported ${recipeData.length} recipes from CSV file!`, count: recipeData.length };
+}
+
+document.getElementById('import-csv-file-btn')?.addEventListener('click', () => {
+    const result = autoImportFromCSV();
+    displayImportResult(result);
+});

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Violence - Ashes of Creation Gear Planner</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="main-title">Violence</h1>
+            <p class="subtitle">No Peace, Know Violence</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" data-tab="items">Item Planner</button>
+            <button class="tab-button" data-tab="calculator">Resource Calculator</button>
+            <button class="tab-button" data-tab="import">Bulk Import</button>
+        </div>
+
+        <div class="tab-content">
+            <!-- Items Tab -->
+            <div id="items-tab" class="tab-pane active">
+                <div class="item-form">
+                    <h2>Add Crafting Recipe</h2>
+                    <div class="form-group">
+                        <label for="item-name">Item Name:</label>
+                        <input type="text" id="item-name" placeholder="e.g., Sandbastion Cuirass">
+                    </div>
+
+                    <div class="materials-section">
+                        <h3>Required Materials</h3>
+                        <div id="materials-list">
+                            <div class="material-input">
+                                <input type="text" class="material-name" placeholder="Material name">
+                                <input type="number" class="material-qty" min="1" value="1" placeholder="Qty">
+                                <button class="btn-remove" onclick="removeMaterial(this)">×</button>
+                            </div>
+                        </div>
+                        <button class="btn-secondary" id="add-material-btn">+ Add Material</button>
+                    </div>
+
+                    <button class="btn-primary" id="add-item-btn">Save Recipe</button>
+                </div>
+
+                <div class="items-list">
+                    <h2>Planned Items</h2>
+                    <div id="items-container">
+                        <p class="empty-message">No items added yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculator Tab -->
+            <div id="calculator-tab" class="tab-pane">
+                <div class="calculator-form">
+                    <h2>Material Calculator</h2>
+                    <p class="info-text">Select items to calculate combined material requirements</p>
+                    
+                    <div class="form-group">
+                        <label>Select Items for Your Gear Set:</label>
+                        <div id="recipe-checkboxes" class="recipe-checkboxes">
+                            <p class="empty-message">No recipes available</p>
+                        </div>
+                    </div>
+
+                    <div id="selected-recipe-materials" class="recipe-materials-section">
+                        <p class="empty-message">Select items above to see combined materials</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Import Tab -->
+            <div id="import-tab" class="tab-pane">
+                <div class="import-form">
+                    <h2>Bulk Import Recipes</h2>
+                    <p class="info-text">Click the button below to import all 30 recipes from your CSV file.</p>
+                    
+                    <button class="btn-primary" id="import-csv-file-btn">Import All 30 Recipes from CSV</button>
+                    <button class="btn-secondary" id="load-sample-btn">Load Sample Data</button>
+
+                    <div id="import-result" class="import-result"></div>
+                    
+                    <hr style="margin: 30px 0; border-color: #444;">
+                    
+                    <h3>Manual Import</h3>
+                    <p class="info-text">Or paste recipe data in the format: Item Name, then materials with quantities on separate lines.</p>
+                    <pre class="example-format">Sandbastion Cuirass
+Sandsquall essence	31
+Sandbastion Emblem	25
+copper plating	93</pre>
+                    
+                    <div class="form-group">
+                        <label for="import-text">Recipe Data:</label>
+                        <textarea id="import-text" rows="10" placeholder="Paste recipe data here..."></textarea>
+                    </div>
+
+                    <button class="btn-primary" id="import-btn">Import Manual Recipes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
